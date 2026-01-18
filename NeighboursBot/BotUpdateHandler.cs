@@ -23,10 +23,17 @@ namespace NeighboursBot
 
 		public async Task HandleUpdateAsync(ITelegramBotClient botClient, Update update, CancellationToken cancellationToken)
 		{
-			using var client = _airtableClientFactory.GetAppealsClient();
-			var appeals = await client.GetAllAppeals();
+			switch (update.Type)
+			{
+				case global::Telegram.Bot.Types.Enums.UpdateType.Message:
+					{
+						using var client = _airtableClientFactory.GetAppealsClient();
+						var appeals = await client.GetAllAppeals();
 
-			await botClient.SendMessage(update.Message.Chat.Id, _totalStatsMessageBuilder.BuildMessage(appeals), ParseMode.Markdown);
+						await botClient.SendMessage(update.Message.Chat.Id, _totalStatsMessageBuilder.BuildMessage(appeals), ParseMode.Markdown);
+						break;
+					}
+			}
 		}
 	}
 }
