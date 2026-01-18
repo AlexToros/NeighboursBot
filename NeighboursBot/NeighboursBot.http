@@ -1,0 +1,6 @@
+@NeighboursBot_HostAddress = http://localhost:5139
+
+GET {{NeighboursBot_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

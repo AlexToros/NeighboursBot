@@ -1,0 +1,31 @@
+name: Сборка и публикация Docker-образа
+
+on:
+  push:
+    branches: [ "master" ]
+  pull_request:
+    branches: [ "master" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+      - name: Restore dependencies
+        run: cd NeighboursBot && dotnet restore
+      - name: Build
+        run: cd NeighboursBot && dotnet build --no-restore
+      - name: Log in to GHCR
+        run: docker login --username alextoros --password ${{ secrets.GH_PAT }} ghcr.io
+      - name: Build Docker image
+        run: |
+          docker buildx build . \
+            -t ghcr.io/alextoros/neighbours-bots:latest \
+            -f NeighboursBot/Dockerfile
+      - name: Push Docker image
+        run: docker push ghcr.io/alextoros/neighbours-bots:latest
