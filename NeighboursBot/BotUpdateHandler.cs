@@ -1,6 +1,7 @@
 ﻿using Telegram.Bot;
 using Telegram.Bot.Polling;
 using Telegram.Bot.Types;
+using Telegram.Bot.Types.Enums;
 
 namespace NeighboursBot
 {
@@ -25,7 +26,7 @@ namespace NeighboursBot
 			using var client = _airtableClientFactory.GetAppealsClient();
 			var appeals = await client.GetAllAppeals();
 
-			await botClient.SendMessage(update.Message.Chat.Id, _totalStatsMessageBuilder.BuildMessage(appeals));
+			await botClient.SendMessage(update.Message.Chat.Id, _totalStatsMessageBuilder.BuildMessage(appeals), ParseMode.Markdown);
 		}
 	}
 }
